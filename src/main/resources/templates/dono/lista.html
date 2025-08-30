@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Pães</title>
+</head>
+<body>
+<h1>Pães Cadastrados</h1>
+<a th:href="@{/dono/paes/novo}">Cadastrar Novo Pão</a>
+<div th:if="${mensagem}" style="color: green;">
+    <p th:text="${mensagem}"></p>
+</div>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Tempo de Preparo (min)</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="pao : ${paes}">
+        <td th:text="${pao.id}"></td>
+        <td th:text="${pao.nome}"></td>
+        <td th:text="${pao.descricao}"></td>
+        <td th:text="${pao.tempoPreparoMinutos}"></td>
+    </tr>
+    </tbody>
+</table>
+<br/>
+<a th:href="@{/padeiro}">Ir para a Tela do Padeiro</a>
+<br/>
+<a th:href="@{/cliente}">Ir para a Tela do Cliente</a>
+</body>
+</html>

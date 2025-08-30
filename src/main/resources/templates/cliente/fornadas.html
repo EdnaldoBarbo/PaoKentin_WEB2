@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PãoKentin</title>
+    <style>
+        .container { display: flex; flex-wrap: wrap; gap: 20px; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 300px; text-align: center; }
+        .timer { font-size: 2em; font-weight: bold; color: green; }
+        .timer.concluido { color: red; }
+    </style>
+</head>
+<body>
+<h1>PãoKentin - Fornadas Recentes</h1>
+<p>Última atualização: <span id="lastUpdated"></span></p>
+<div class="container">
+    <div class="card" th:each="fornada : ${fornadas}">
+        <h2 th:text="${fornada.pao.nome}"></h2>
+        <p><strong>Descrição:</strong> <span th:text="${fornada.pao.descricao}"></span></p>
+        <p><strong>Tempo de preparo:</strong> <span th:text="${fornada.pao.tempoPreparoMinutos}"></span> minutos</p>
+        <p><strong>Início:</strong> <span th:text="${#dates.format(fornada.momentoInicio, 'HH:mm:ss')}"></span></p>
+        <div th:if="${fornada.pao.tempoPreparoMinutos > 0}">
+            <p><strong>Pronto em:</strong></p>
+            <div class="timer" th:id="'timer-' + ${fornada.id}"></div>
+        </div>
+        <div th:unless="${fornada.pao.tempoPreparoMinutos > 0}">
+            <p>Este pão não tem tempo de preparo registrado.</p>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    function updateTimers() {
+        var fornadas = /*[[${fornadas}]]*/ [];
+        var now = new Date();
+        document.getElementById('lastUpdated').innerText = now.toLocaleTimeString();
+
+        fornadas.forEach(function(fornada) {
+            var tempoRestanteSegundos = fornada.pao.tempoPreparoMinutos * 60 - ((now.getTime() - new Date(fornada.momentoInicio).getTime()) / 1000);
+            var timerDiv = document.getElementById('timer-' + fornada.id);
+
+            if (timerDiv) {
+                if (tempoRestanteSegundos > 0) {
+                    var minutos = Math.floor(tempoRestanteSegundos / 60);
+                    var segundos = Math.floor(tempoRestanteSegundos % 60);
+                    timerDiv.innerText = minutos + 'm ' + segundos + 's';
+                    timerDiv.classList.remove('concluido');
+                } else {
+                    timerDiv.innerText = 'PRONTO!';
+                    timerDiv.classList.add('concluido');
+                }
+            }
+        });
+    }
+
+    setInterval(updateTimers, 1000);
+    updateTimers();
+    /*]]>*/
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tela do Padeiro</title>
+</head>
+<body>
+<h1>Iniciar Nova Fornada</h1>
+<div th:if="${mensagem}" style="color: green;">
+    <p th:text="${mensagem}"></p>
+</div>
+<div th:if="${#lists.isEmpty(paes)}">
+    <p>Nenhum tipo de pão cadastrado. <a th:href="@{/dono/paes/novo}">Clique aqui para cadastrar</a></p>
+</div>
+<form th:each="pao : ${paes}" th:action="@{/padeiro/iniciar}" method="post" style="display: inline-block; margin: 10px;">
+    <input type="hidden" name="paoId" th:value="${pao.id}">
+    <button type="submit" th:text="${pao.nome}" th:style="'background-color:' + (${pao.corHex} ?: '#DDDDDD') + '; color: black; padding: 20px; font-size: 1.2em; border: none; cursor: pointer;'"></button>
+</form>
+<br/><br/>
+<a th:href="@{/dono/paes}">Voltar para Cadastro de Pães</a>
+<br/>
+<a th:href="@{/cliente}">Ir para a Tela do Cliente</a>
+</body>
+</html>
